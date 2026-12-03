@@ -171,6 +171,8 @@ check_owners "${manifests[@]}"
 for m in "${manifests[@]}"; do
   sync_upstream "$m"
 done
+# rsync --delete drops each skill's agents/openai.yaml, so write the Codex files again.
+python3 "$root/mirror-assets/codex-policy.py"
 check_paths
 
 exit "$fail"

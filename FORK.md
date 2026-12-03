@@ -11,16 +11,14 @@ This fork edits only these pstack files. Keep the list current, because a sync c
 - `docs/guide/07-overnight.md`: the paragraph about the `benny` automation pack is gone.
 - `skills/principle-test-behavior-not-implementation/SKILL.md`: the closing list of what a test runs in place of each kind of dependency.
 - `skills/principle-minimize-reader-load/SKILL.md`: the "Run the deletion test" bullet.
-- `skills/architect/references/design-red-flags.md`: two sentences in "Shallow module" on what counts as interface surface.
-- `skills/architect/references/runner-prompt.md`: the bullet that classifies each dependency.
 
-The last four edits adapt ideas from Matt Pocock's [codebase-design](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/codebase-design) skill. `vendor/mattpocock-skills/LICENSE` is its MIT license. No script syncs these edits. Compare against that commit by hand.
+The last two edits adapt ideas from Matt Pocock's [codebase-design](https://github.com/mattpocock/skills/tree/5863806dd4e15c63174bee4e7515a4256792ecfa/skills/engineering/codebase-design) skill. `vendor/mattpocock-skills/LICENSE` is its MIT license. No script syncs these edits. Compare against that commit by hand.
 
 The fork also deletes these pstack paths. No skill reads them.
 
 - `.cursor-plugin/` and `plugin.json`: the Cursor plugin manifests.
 - `agents/`: the `poteto-agent` and `comment-sicko` subagent definitions. `poteto-mode` spawns a general subagent where `poteto-agent` isn't registered, and `/no-comments` carries its own copy of Comment Sicko.
-- `assets/` and `mirror-assets/`: the logo and the images in pstack's README.
+- `assets/` and the `.svg` files in `mirror-assets/`: the logo and the images in pstack's README. The fork keeps `mirror-assets/codex-policy.py`, which gives Codex the explicit-only mark.
 - `automations/`: the `benny` automation pack, which runs only on Cursor Automations.
 
 The fork also adds two files of its own next to pstack's.
@@ -46,11 +44,12 @@ MIRROR.md and SYNC-LOG.md belong to backnotprop/pstack. Leave them unchanged. ba
 	git merge --no-commit pstack/main
 	```
 
-3. Restore this fork's README and delete anything the merge brought back under a deleted path. These commands also resolve conflicts on those paths, and they change nothing when the merge left them alone.
+3. Restore this fork's README and delete anything the merge brought back under a deleted path. These commands also resolve conflicts on those paths, and they change nothing when the merge left them alone. The script writes `agents/openai.yaml` for every skill marked `disable-model-invocation: true`, the vendored ones included, because Codex ignores that line. Stage what it writes.
 
 	```bash
 	git checkout HEAD -- README.md
-	git rm -r -q --ignore-unmatch .cursor-plugin agents assets automations mirror-assets plugin.json
+	git rm -r -q -f --ignore-unmatch .cursor-plugin agents assets automations 'mirror-assets/*.svg' plugin.json
+	python3 mirror-assets/codex-policy.py
 	```
 
 4. If another file conflicts, keep backnotprop's change and reapply this fork's edit on top. Then run `git commit`.
@@ -68,7 +67,7 @@ Vendored skills live in `skills/` next to pstack's. Each upstream has a `vendor/
 	vendor/sync.sh --update benjitaylor-skills   # move one upstream, resync the rest at their pins
 	```
 
-2. Review the diff. The script rewrites the `commit` line and the copied skills. It fails on a broken relative link, a reference to a skill the manifest leaves out, a skill name that two manifests list, and a skill with no license.
+2. Review the diff. The script rewrites the `commit` line and the copied skills, then reruns `mirror-assets/codex-policy.py`, because the copy deletes each skill's `agents/openai.yaml`. It fails on a broken relative link, a reference to a skill the manifest leaves out, a skill name that two manifests list, and a skill with no license.
 3. After an update, read the diff under `skills/stageshow/scripts/`. Agents run those scripts on your machine.
 4. Open a PR.
 
