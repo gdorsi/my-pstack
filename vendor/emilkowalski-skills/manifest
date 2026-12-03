@@ -1,7 +1,7 @@
 # Source of truth for vendor/sync.sh. Edit this file, then rerun vendor/sync.sh.
 # `vendor/sync.sh --update` rewrites the commit line.
 repo https://github.com/emilkowalski/skills.git
-commit 64eb3deb9a5fbfa041faf783e0bc3fd635872e9c
+commit f2a50de0df80919bea4a498af1c7d2b38bce5ebf
 path skills
 license LICENSE
 skill animate
@@ -13,6 +13,7 @@ skill break-ui
 skill choreograph
 skill emil-design-eng
 skill find-animation-opportunities
+skill fix-layout-shift
 skill gestures
 skill improve-animations
 skill learn-taste
