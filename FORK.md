@@ -9,6 +9,8 @@ This fork edits only these pstack files. Keep the list current, because a sync c
 - `skills/poteto-mode/SKILL.md`: one trigger line that sends UI work to `references/ui-craft.md`.
 - `docs/guide/05-build-and-clean.md`: the Comment Sicko link points to the copy in `skills/no-comments/references/`.
 - `docs/guide/07-overnight.md`: the paragraph about the `benny` automation pack is gone.
+- `skills/poteto-help/SKILL.md`: the `/make-bot-ui` row is gone from the routing table.
+- `docs/guide/09-make-it-yours.md`: the `/make-bot-ui` section is gone.
 - `skills/principle-test-behavior-not-implementation/SKILL.md`: the closing list of what a test runs in place of each kind of dependency.
 - `skills/principle-minimize-reader-load/SKILL.md`: the "Run the deletion test" bullet.
 
@@ -20,6 +22,7 @@ The fork also deletes these pstack paths. No skill reads them.
 - `agents/`: the `poteto-agent` and `comment-sicko` subagent definitions. `poteto-mode` spawns a general subagent where `poteto-agent` isn't registered, and `/no-comments` carries its own copy of Comment Sicko.
 - `assets/` and the `.svg` files in `mirror-assets/`: the logo and the images in pstack's README. The fork keeps `mirror-assets/codex-policy.py`, which gives Codex the explicit-only mark.
 - `automations/`: the `benny` automation pack, which runs only on Cursor Automations.
+- `skills/make-bot-ui/`: the Grok Bot webhook UI skill.
 
 The fork also adds two files of its own next to pstack's.
 
@@ -48,7 +51,7 @@ MIRROR.md and SYNC-LOG.md belong to backnotprop/pstack. Leave them unchanged. ba
 
 	```bash
 	git checkout HEAD -- README.md
-	git rm -r -q -f --ignore-unmatch .cursor-plugin agents assets automations 'mirror-assets/*.svg' plugin.json
+	git rm -r -q -f --ignore-unmatch .cursor-plugin agents assets automations 'mirror-assets/*.svg' plugin.json skills/make-bot-ui
 	python3 mirror-assets/codex-policy.py
 	```
 
