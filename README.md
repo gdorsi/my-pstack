@@ -23,6 +23,8 @@ Start any task that needs rigor with `/poteto-mode`:
 /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro first, then fix and verify.
 ```
 
+`/daje-forte` is an alias for `/poteto-mode`.
+
 `poteto-mode` matches the task to one of its 23 [playbooks](skills/poteto-mode/playbooks/), such as bug fix, feature, perf, refactoring, babysit, and autonomous run. It copies the playbook's steps into a todo list and calls other skills when a step needs them. The `principle-*` skills hold the 24 engineering rules it applies.
 
 To find the right skill for a task, ask `/poteto-help`.
@@ -63,6 +65,7 @@ These skills don't load on their own. Type `/animate`, `/stageshow`, or another 
 
 - It adds 18 of Emil Kowalski's skills and Benji Taylor's `stageshow`. A manifest in `vendor/` pins each upstream to one commit.
 - `poteto-mode` sends UI work through `ui-craft.md` and `design-checklist.md`.
+- `/daje-forte` is an alias for `/poteto-mode`.
 - Three ideas from Matt Pocock's `codebase-design` skill go into pstack's principles and `architect`: what a test runs in place of each kind of dependency, the deletion test for a layer, and what counts as a module's interface.
 - It deletes the Cursor plugin manifests, the `poteto-agent` and `comment-sicko` subagent definitions, the logo and README images, and the Cursor-only `benny` automation pack. Without a registered `poteto-agent`, `poteto-mode` spawns a general subagent and tells it to read `poteto-mode` first. `/no-comments` carries its own copy of the Comment Sicko prompt.
 
