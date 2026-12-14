@@ -24,8 +24,9 @@ The fork also deletes these pstack paths. No skill reads them.
 - `automations/`: the `benny` automation pack, which runs only on Cursor Automations.
 - `skills/make-bot-ui/`: the Grok Bot webhook UI skill.
 
-The fork also adds two files of its own next to pstack's.
+The fork also adds three files of its own next to pstack's.
 
+- `skills/daje-forte/SKILL.md` makes `/daje-forte` an alias for `/poteto-mode`. It holds no rules of its own. It tells the agent to read `poteto-mode` and work under it.
 - `skills/poteto-mode/references/ui-craft.md` routes UI work to Emil's skills and stageshow.
 - `skills/poteto-mode/references/design-checklist.md` holds design rules adapted from [pbakaus/impeccable](https://github.com/pbakaus/impeccable), plus the Provenance and Template tells sections, which list the filler and template habits users kept deleting by hand. `ui-craft.md` gives those two sections to a fresh agent as the slop sweep. `vendor/impeccable/LICENSE` is impeccable's Apache-2.0 license. No script syncs this file. Edit it by hand, and keep a rule only when agents miss it without the file.
 
