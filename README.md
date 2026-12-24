@@ -25,7 +25,7 @@ Start any task that needs rigor with `/poteto-mode`:
 
 `/daje-forte` is an alias for `/poteto-mode`.
 
-`poteto-mode` matches the task to one of its 23 [playbooks](skills/poteto-mode/playbooks/), such as bug fix, feature, perf, refactoring, babysit, and autonomous run. It copies the playbook's steps into a todo list and calls other skills when a step needs them. The `principle-*` skills hold the 24 engineering rules it applies.
+`poteto-mode` matches the task to one of its 22 [playbooks](skills/poteto-mode/playbooks/), such as bug fix, feature, perf, refactoring, babysit, and autonomous run. It copies the playbook's steps into a todo list and calls other skills when a step needs them. The `principle-*` skills hold the 24 engineering rules it applies.
 
 To find the right skill for a task, ask `/poteto-help`.
 
@@ -55,7 +55,7 @@ pstack's [guide](docs/guide/README.md) walks through a first real task. It assum
 
 ### UI work
 
-Emil Kowalski's 18 skills cover animation, gestures, mobile web, layout shift, prototyping, and UI polish. Benji Taylor's `stageshow` builds fake product UI in React and plain CSS, as a still illustration or an animated demo with a cursor.
+Emil Kowalski's 20 skills cover animation, gestures, mobile web, layout shift, UI research, prototyping, and UI polish. Benji Taylor's `stageshow` builds fake product UI in React and plain CSS, as a still illustration or an animated demo with a cursor.
 
 [`ui-craft.md`](skills/poteto-mode/references/ui-craft.md) tells `poteto-mode` which of these skills to read at each playbook step. It sends product demos and app illustrations for marketing pages and docs to `stageshow`, and the rest of UI work to Emil's skills. Every UI change must also pass [`design-checklist.md`](skills/poteto-mode/references/design-checklist.md), a short list of rules for the rendered page that agents tend to miss. `ui-craft.md` doesn't route to `fix-layout-shift`, because agents fixed layout shifts as well without it. Call `/fix-layout-shift` yourself when you want its before and after videos.
 
@@ -63,7 +63,7 @@ These skills don't load on their own. Type `/animate`, `/stageshow`, or another 
 
 ## How this fork differs from pstack
 
-- It adds 18 of Emil Kowalski's skills and Benji Taylor's `stageshow`. A manifest in `vendor/` pins each upstream to one commit.
+- It adds 20 of Emil Kowalski's skills and Benji Taylor's `stageshow`. A manifest in `vendor/` pins each upstream to one commit.
 - `poteto-mode` sends UI work through `ui-craft.md` and `design-checklist.md`.
 - `/daje-forte` is an alias for `/poteto-mode`.
 - Three ideas from Matt Pocock's `codebase-design` skill go into pstack's principles and `architect`: what a test runs in place of each kind of dependency, the deletion test for a layer, and what counts as a module's interface.
