@@ -44,11 +44,11 @@ Four Hermes limits change what a fan-out means, so read them before `swarm`, `ar
 
 | Cursor | Hermes |
 | --- | --- |
-| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-5-xhigh` | `delegate_task` has no per-call model or effort field. Children inherit the parent's model unless `delegation.provider` and `delegation.model` pin one in `config.yaml`. |
+| `claude-<family>-<version>-<effort>[-fast]`, such as `claude-opus-5-6-xhigh` | `delegate_task` has no per-call model or effort field. Children inherit the parent's model unless `delegation.provider` and `delegation.model` pin one in `config.yaml`. |
 | A different model per role (`arena` runners, `interrogate` reviewers) | Needs the `advanced-delegation` plugin, which adds model routes (`delegation.backend: model_map`) and profile routes (`delegation.backend: profile_routes`). Without it, every role runs on the parent model, so say that the bakeoff or the review panel is single-model. |
 | `auto` or `inherit-parent` | The default. Spawn without naming a model. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.agents/pstack-models.md`, the path pstack already uses for other harnesses. Hermes does not load it into the session, so read it when a skill needs a role's model. |
-| A role value `<model> <effort>` | A Hermes model id, such as `claude-opus-5-5[1m]`, or `inherit-parent` when no route is configured. |
+| A role value `<model> <effort>` | A Hermes model id, such as `claude-opus-5-6[1m]`, or `inherit-parent` when no route is configured. |
 
 ## setup-pstack
 
