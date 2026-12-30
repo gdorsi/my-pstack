@@ -11,6 +11,7 @@ This fork edits only these pstack files. Keep the list current, because a sync c
 - `docs/guide/07-overnight.md`: the paragraph about the `benny` automation pack is gone.
 - `skills/poteto-help/SKILL.md`: the `/make-bot-ui` row is gone from the routing table.
 - `docs/guide/09-make-it-yours.md`: the `/make-bot-ui` section is gone.
+- `skills/interrogate/SKILL.md`: the "Test the rules first" and "Rounds" sections, the rule in "Verify" for dropping a finding, and the "Open" line in "Output".
 - `skills/principle-test-behavior-not-implementation/SKILL.md`: the closing list of what a test runs in place of each kind of dependency.
 - Opus 5.6 in place of Opus 5.5, in model names only: `docs/guide/01-setup.md`, `docs/harness/claude-code.md`, `docs/harness/hermes.md`, `skills/arena/SKILL.md`, `skills/poteto-mode/SKILL.md`, the `bug-fix`, `eval`, `feature`, `hillclimb`, `perf-issue`, and `refactoring` playbooks in `skills/poteto-mode/playbooks/`, `skills/setup-pstack/SKILL.md`, and `skills/swarm/SKILL.md`. Drop this entry when pstack moves to 5.6 or later.
 - `skills/principle-minimize-reader-load/SKILL.md`: the "Run the deletion test" bullet.
